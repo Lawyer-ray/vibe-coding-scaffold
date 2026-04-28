@@ -23,6 +23,9 @@ dependencies = [
 target-version = "py312"
 line-length = 120
 
+[tool.ruff.lint]
+exclude = ["alembic/versions/*"]
+
 [dependency-groups]
 dev = [
     "httpx>=0.28.1",

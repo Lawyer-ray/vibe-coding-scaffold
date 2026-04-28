@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button"
 import { useThemeStore } from "@/stores/theme"
 
 export function ThemeToggle() {
-  const { theme, toggleTheme } = useThemeStore()
+  const toggleTheme = useThemeStore((s) => s.toggleTheme)
 
   return (
     <Button

@@ -20,8 +20,17 @@ class Settings(BaseSettings):
     UPLOAD_DIR: str = "uploads"
     MAX_UPLOAD_SIZE_MB: int = 10
     ALLOWED_UPLOAD_EXTENSIONS: set[str] = {
-        ".jpg", ".jpeg", ".png", ".gif", ".webp", ".svg",
-        ".pdf", ".txt", ".md", ".json", ".csv",
+        ".jpg",
+        ".jpeg",
+        ".png",
+        ".gif",
+        ".webp",
+        ".svg",
+        ".pdf",
+        ".txt",
+        ".md",
+        ".json",
+        ".csv",
     }
 
     model_config = {"env_file": ".env", "extra": "ignore"}

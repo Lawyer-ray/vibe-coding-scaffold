@@ -41,7 +41,9 @@ async def get_admin_user(current_user: User = Depends(get_current_user)) -> User
     return current_user
 
 
-async def get_optional_user(token: str | None = Depends(oauth2_scheme), db: AsyncSession = Depends(get_db)) -> User | None:
+async def get_optional_user(
+    token: str | None = Depends(oauth2_scheme), db: AsyncSession = Depends(get_db)
+) -> User | None:
     """可选认证：有 token 返回用户，没有返回 None"""
     if not token:
         return None

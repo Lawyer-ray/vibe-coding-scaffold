@@ -31,6 +31,7 @@ Path(settings.UPLOAD_DIR).mkdir(exist_ok=True)
 async def lifespan(app: FastAPI):
     # 建表（确保所有 model 都被 import）
     import app.models  # noqa: F401
+
     await init_db()
 
     # 自动创建默认管理员
@@ -40,9 +41,7 @@ async def lifespan(app: FastAPI):
     async with async_session() as session:
         service = AuthService(session)
         if not await service.get_by_username("admin"):
-            await service.register_admin(
-                UserRegister(username="admin", email="admin@example.com", password="admin123")
-            )
+            await service.register_admin(UserRegister(username="admin", email="admin@example.com", password="admin123"))
             logger.info("default_admin_created")
 
     # 确保上传目录存在

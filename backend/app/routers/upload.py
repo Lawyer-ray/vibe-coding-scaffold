@@ -26,7 +26,9 @@ async def upload_file(
     # 校验扩展名
     suffix = Path(file.filename).suffix.lower()
     if suffix not in settings.ALLOWED_UPLOAD_EXTENSIONS:
-        raise BadRequestException(f"不支持的文件类型: {suffix}，允许: {', '.join(sorted(settings.ALLOWED_UPLOAD_EXTENSIONS))}")
+        raise BadRequestException(
+            f"不支持的文件类型: {suffix}，允许: {', '.join(sorted(settings.ALLOWED_UPLOAD_EXTENSIONS))}"
+        )
 
     # 校验大小
     content = await file.read()

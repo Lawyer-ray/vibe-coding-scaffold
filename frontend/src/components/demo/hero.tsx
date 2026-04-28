@@ -4,31 +4,33 @@ import { ArrowRight, Terminal } from "lucide-react"
 import { Link } from "react-router-dom"
 import { Button } from "@/components/ui/button"
 
-function TypingCode() {
-  const lines = [
-    { text: "$ git clone <scaffold> && cd game", delay: 0 },
-    { text: "$ make install && make dev", delay: 1500 },
-    { text: "", delay: 3000 },
-    { text: "✓ Frontend  http://localhost:5173", delay: 3200, className: "text-chart-3" },
-    { text: "✓ Backend   http://localhost:8000", delay: 3600, className: "text-chart-3" },
-    { text: "✓ API Docs  http://localhost:8000/docs", delay: 4000, className: "text-chart-3" },
-    { text: "", delay: 4400 },
-    { text: "🚀 Ready to code!", delay: 4600, className: "text-primary font-semibold" },
-  ]
+const LINES = [
+  { text: "$ git clone <scaffold> && cd game", delay: 0 },
+  { text: "$ make install && make dev", delay: 1500 },
+  { text: "", delay: 3000 },
+  { text: "✓ Frontend  http://localhost:5173", delay: 3200, className: "text-chart-3" },
+  { text: "✓ Backend   http://localhost:8000", delay: 3600, className: "text-chart-3" },
+  { text: "✓ API Docs  http://localhost:8000/docs", delay: 4000, className: "text-chart-3" },
+  { text: "", delay: 4400 },
+  { text: "🚀 Ready to code!", delay: 4600, className: "text-primary font-semibold" },
+]
 
+function TypingCode() {
   const [visibleLines, setVisibleLines] = useState(0)
   const [currentText, setCurrentText] = useState("")
-  const [isTyping, setIsTyping] = useState(true)
+  const [done, setDone] = useState(false)
 
   useEffect(() => {
-    if (visibleLines >= lines.length) {
-      setIsTyping(false)
+    if (visibleLines >= LINES.length) {
       return
     }
 
-    const line = lines[visibleLines]
+    const line = LINES[visibleLines]
     const timer = setTimeout(() => {
       if (line.text === "") {
+        if (visibleLines + 1 >= LINES.length) {
+          setDone(true)
+        }
         setVisibleLines(visibleLines + 1)
       } else {
         let charIdx = 0
@@ -39,7 +41,13 @@ function TypingCode() {
             charIdx++
           } else {
             clearInterval(typeInterval)
-            setTimeout(() => setVisibleLines(visibleLines + 1), 200)
+            const nextLine = visibleLines + 1
+            setTimeout(() => {
+              if (nextLine >= LINES.length) {
+                setDone(true)
+              }
+              setVisibleLines(nextLine)
+            }, 200)
           }
         }, 30)
         return () => clearInterval(typeInterval)
@@ -51,18 +59,18 @@ function TypingCode() {
 
   return (
     <div className="code-block p-5 text-sm leading-7 overflow-hidden">
-      {lines.slice(0, visibleLines).map((line, i) => (
+      {LINES.slice(0, visibleLines).map((line, i) => (
         <div key={i} className={line.className || "text-muted-foreground"}>
           {line.text}
         </div>
       ))}
-      {visibleLines < lines.length && lines[visibleLines].text !== "" && (
-        <div className={lines[visibleLines].className || "text-muted-foreground"}>
+      {visibleLines < LINES.length && LINES[visibleLines].text !== "" && (
+        <div className={LINES[visibleLines].className || "text-muted-foreground"}>
           {currentText}
           <span className="cursor-blink text-primary">▎</span>
         </div>
       )}
-      {!isTyping && visibleLines >= lines.length && (
+      {done && (
         <div className="text-muted-foreground">
           <span className="cursor-blink text-primary">▎</span>
         </div>
